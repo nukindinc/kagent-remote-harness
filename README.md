@@ -31,7 +31,7 @@ flowchart LR
 
 | Part | What it is |
 | --- | --- |
-| Harness image `ghcr.io/airohq/kagent-remote-harness` | A kagent `byo` harness. It POSTs each turn to the runner's URL and turns the runner's events into kagent's |
+| Harness image `ghcr.io/nukindinc/kagent-remote-harness` | A kagent `byo` harness. It POSTs each turn to the runner's URL and turns the runner's events into kagent's |
 | CLI `remote-harness serve` | Serves the protocol on a local port and runs your coding agent's CLI for each turn |
 | Go package `runner` | The runner as an `http.Handler`, for programs that bring their own transport |
 | Go package `wire` | The protocol between them; see [Protocol](docs/protocol.md) |
@@ -99,7 +99,7 @@ Configure and run the remote harness:
      --memory 4g --cpus 2 --pids-limit 512 \
      --env-file .env \
      -v remote-harness:/work \
-     ghcr.io/airohq/kagent-remote-harness/runner \
+     ghcr.io/nukindinc/kagent-remote-harness/runner \
      serve --harness claude --claude-permission-mode acceptEdits
    ```
 
@@ -124,8 +124,8 @@ Configure and run the remote harness:
    NGROK_URL=https://<your-domain>.ngrok-free.dev
 
    # kagent takes a harness image only by digest.
-   HARNESS_IMAGE=ghcr.io/airohq/kagent-remote-harness@$(docker buildx imagetools inspect \
-     ghcr.io/airohq/kagent-remote-harness:latest --format '{{.Manifest.Digest}}')
+   HARNESS_IMAGE=ghcr.io/nukindinc/kagent-remote-harness@$(docker buildx imagetools inspect \
+     ghcr.io/nukindinc/kagent-remote-harness:latest --format '{{.Manifest.Digest}}')
 
    kubectl create secret generic my-laptop-runner -n kagent \
      --from-env-file=<(grep '^REMOTE_HARNESS_TOKEN=' .env)
@@ -203,8 +203,8 @@ workspace and coding agent's sessions across starts.
 
 The Dockerfile's `runner` target installs both Claude Code and Codex in one
 worker image. GitHub Actions publishes it to
-`ghcr.io/airohq/kagent-remote-harness/runner`. The `harness` target builds
-the in-cluster relay at `ghcr.io/airohq/kagent-remote-harness`.
+`ghcr.io/nukindinc/kagent-remote-harness/runner`. The `harness` target builds
+the in-cluster relay at `ghcr.io/nukindinc/kagent-remote-harness`.
 
 With `supervise --workspace PATH`, the working copy is an existing host directory
 bind-mounted at `/work/workspace`. Edits persist in that directory. The supervisor
@@ -213,7 +213,7 @@ absolute path must refer to the same directory on the daemon host. Native Linux
 filesystem permissions apply to the worker user (UID/GID 10001).
 
 On the first turn of each supervisor invocation, the container backend pulls
-the published default `ghcr.io/airohq/kagent-remote-harness/runner:latest`.
+the published default `ghcr.io/nukindinc/kagent-remote-harness/runner:latest`.
 It keeps the resulting image ID across idle worker restarts. A failed pull
 fails the turn and the next turn retries. Other image references use a
 worker already loaded in the selected engine.
