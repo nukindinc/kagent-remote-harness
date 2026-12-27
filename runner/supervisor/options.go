@@ -84,7 +84,7 @@ func (o *Options) SetWorkspace(path string) error {
 	return nil
 }
 
-const defaultWorkerImage = "ghcr.io/airohq/kagent-remote-harness/runner:latest"
+const defaultWorkerImage = "ghcr.io/nukindinc/kagent-remote-harness/runner:latest"
 
 // BindFlags installs the runner settings and their defaults.
 func (o *Options) BindFlags(fs *flag.FlagSet) {
