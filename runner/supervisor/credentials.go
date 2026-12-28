@@ -18,7 +18,7 @@ import (
 )
 
 // Run credential setup only with the provider CLIs shipped in this pinned image.
-const loginImage = "ghcr.io/airohq/kagent-remote-harness/runner@sha256:5272af6ec215dc0df6429eb678ab37ee2cc4e9f9a76319b20f05b5997275b2d7"
+const loginImage = "ghcr.io/nukindinc/kagent-remote-harness/runner@sha256:a2ce51ea7efc346e6b7fd9fd130bbe80a16e7504519057ef155288dc92521c71"
 
 // The engine itself scopes volumes. Include the host and user configuration
 // path so two clients of a shared endpoint get separate login volumes.
