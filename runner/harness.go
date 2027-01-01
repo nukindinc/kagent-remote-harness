@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/airohq/kagent-remote-harness/runner/wire"
+	"github.com/nukindinc/kagent-remote-harness/runner/wire"
 )
 
 // Harness runs one turn with a coding agent CLI.

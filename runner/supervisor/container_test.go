@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/airohq/kagent-remote-harness/runner"
-	"github.com/airohq/kagent-remote-harness/runner/wire"
+	"github.com/nukindinc/kagent-remote-harness/runner"
+	"github.com/nukindinc/kagent-remote-harness/runner/wire"
 	"github.com/containerd/errdefs"
 	"github.com/moby/moby/api/types/container"
 	"github.com/moby/moby/api/types/volume"
