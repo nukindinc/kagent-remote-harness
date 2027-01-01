@@ -1,11 +1,11 @@
-module github.com/airohq/kagent-remote-harness
+module github.com/nukindinc/kagent-remote-harness
 
 go 1.27.5
 
 require (
 	github.com/a2aproject/a2a-go/v2 v2.9.0
-	github.com/airohq/kagent-remote-harness/runner v0.0.0-20261121132412-20cff730d05f
 	github.com/kagent-dev/kagent/go v0.0.0-20261106154534-3548b7aaf4d9
+	github.com/nukindinc/kagent-remote-harness/runner v0.7.2
 	google.golang.org/protobuf v1.36.12
 )
 
@@ -75,6 +75,7 @@ require (
 	github.com/moby/docker-image-spec v1.3.1 // indirect
 	github.com/moby/moby/api v1.57.1 // indirect
 	github.com/moby/moby/client v0.6.4 // indirect
+	github.com/muesli/cancelreader v0.2.2 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/ollama/ollama v0.40.13 // indirect
 	github.com/openai/openai-go/v3 v3.90.0 // indirect

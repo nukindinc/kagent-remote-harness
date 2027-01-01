@@ -79,7 +79,7 @@ Configure and run the remote harness:
 1. **Copy the example `.env`**, readable only by you:
 
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/airohq/kagent-remote-harness/main/.env.example -o .env
+   curl -fsSL https://raw.githubusercontent.com/nukindinc/kagent-remote-harness/main/.env.example -o .env
    chmod 600 .env
    ```
 

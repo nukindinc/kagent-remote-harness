@@ -21,8 +21,8 @@ import (
 	configv1 "github.com/kagent-dev/kagent/go/api/gen/kagent/config/v1"
 	"github.com/kagent-dev/kagent/go/harness/runtime"
 
-	"github.com/airohq/kagent-remote-harness/runner"
-	"github.com/airohq/kagent-remote-harness/wire"
+	"github.com/nukindinc/kagent-remote-harness/runner"
+	"github.com/nukindinc/kagent-remote-harness/wire"
 )
 
 const testToken = "0123456789abcdef0123456789abcdef"

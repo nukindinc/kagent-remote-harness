@@ -15,7 +15,7 @@ import (
 
 	"github.com/kagent-dev/kagent/go/harness/runtime"
 
-	"github.com/airohq/kagent-remote-harness/wire"
+	"github.com/nukindinc/kagent-remote-harness/wire"
 )
 
 // placeholderToken is what the harness sends in Authorization. kagent's

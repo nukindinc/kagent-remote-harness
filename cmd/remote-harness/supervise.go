@@ -16,9 +16,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/airohq/kagent-remote-harness/runner"
-	"github.com/airohq/kagent-remote-harness/runner/supervisor"
-	"github.com/airohq/kagent-remote-harness/wire"
+	"github.com/nukindinc/kagent-remote-harness/runner"
+	"github.com/nukindinc/kagent-remote-harness/runner/supervisor"
+	"github.com/nukindinc/kagent-remote-harness/wire"
 )
 
 func supervise(args []string, logger *slog.Logger) (err error) {
