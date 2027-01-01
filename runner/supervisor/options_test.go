@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/nukindinc/kagent-remote-harness/runner/wire"
 	"github.com/moby/moby/api/types/mount"
 	"github.com/moby/moby/client"
+	"github.com/nukindinc/kagent-remote-harness/runner/wire"
 )
 
 func TestSandboxSelection(t *testing.T) {
