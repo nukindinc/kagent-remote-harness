@@ -5,7 +5,7 @@
 //
 // It listens on a port, checks each request's token, and runs the coding
 // agent's CLI for each turn. Expose the port to the cluster with a tunnel,
-// such as ngrok. See https://github.com/airohq/kagent-remote-harness.
+// such as ngrok. See https://github.com/nukindinc/kagent-remote-harness.
 package main
 
 import (
@@ -23,7 +23,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/airohq/kagent-remote-harness/runner"
+	"github.com/nukindinc/kagent-remote-harness/runner"
 )
 
 // version is set at build time.

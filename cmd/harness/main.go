@@ -19,7 +19,7 @@ import (
 	"github.com/kagent-dev/kagent/go/pkg/logging"
 	"github.com/kagent-dev/kagent/go/pkg/tracing"
 
-	"github.com/airohq/kagent-remote-harness/internal/harness"
+	"github.com/nukindinc/kagent-remote-harness/internal/harness"
 )
 
 // kagent connects to a BYO harness on port 80 only.

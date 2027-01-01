@@ -32,8 +32,6 @@ github.com/a2aproject/a2a-go/v2 v2.9.0 h1:BmpIVxF1UrB6mmWj1Mg3nFujvLDPWhs8rGEf9Q
 github.com/a2aproject/a2a-go/v2 v2.9.0/go.mod h1:UrxIRm1qmHm1kDoEk5PXRHc+4WGw0OEnZFuavMOH+24=
 github.com/agent-substrate/env v0.0.11-0.20261007184417-0d359ea73823 h1:cC9zllwuxLAJnoe5UPh02mIpHdCZUWTFbG/vO0ZUYuc=
 github.com/agent-substrate/env v0.0.11-0.20261007184417-0d359ea73823/go.mod h1:RZ4ACmDqWQx7fgX9b1EaFJskeYTZh1Y7uZinDtp7U2o=
-github.com/airohq/kagent-remote-harness/runner v0.0.0-20261121132412-20cff730d05f h1:cVIMP2u4pD6x2Y72wlOAquEvOyUllqypBkpCvRQWCIg=
-github.com/airohq/kagent-remote-harness/runner v0.0.0-20261121132412-20cff730d05f/go.mod h1:3B4+oQ/8lBsvYl06kL2QRnTIb/UPay8+TS0/OYwoavo=
 github.com/anthropics/anthropic-sdk-go v1.84.0 h1:mnAhggc5H5A98JYmhQELT+j4J89PYBFKnnSvUTNwNd8=
 github.com/anthropics/anthropic-sdk-go v1.84.0/go.mod h1:GThfYqPJoaQ/6pmibCI98Cr4y5su2FXMUHn3NrSSnIc=
 github.com/antlr4-go/antlr/v4 v4.13.1 h1:SqQKkuVZ+zWkMMNkjy5FZe5mr5WURWnlpmOuzYWrPrQ=
@@ -174,10 +172,14 @@ github.com/moby/moby/client v0.6.4 h1:FmyT+aclYrfsI+TaajN/A8OcU3r6OlfSPNz4fdAIan
 github.com/moby/moby/client v0.6.4/go.mod h1:9Qqbq1kf2tUtpP1ceewZmeveDP4VP+ykflEzeb8/wKQ=
 github.com/modelcontextprotocol/go-sdk v1.8.0 h1:KIvahhYqwtbeniWVPs3TcXEA7b8jEtwfBpOTAI+Urx4=
 github.com/modelcontextprotocol/go-sdk v1.8.0/go.mod h1:dL7u98E/zjJTGzEq+j30jQ8K2k1mb6LeAH4inEcSGts=
+github.com/muesli/cancelreader v0.2.2 h1:3I4Kt4BQjOR54NavqnDogx/MIoWBFa0StPA8ELUXHmA=
+github.com/muesli/cancelreader v0.2.2/go.mod h1:3XuTXfFS2VjM+HTLZY9Ak0l6eUKfijIfMUZ4EgX0QYo=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq1c1nUAm88MOHcQC9l5mIlSMApZMrHA=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
 github.com/ncruces/go-strftime v1.1.0 h1:vtPmPWMkb539RGV9WpWT9EwJGvrOCKvMNI4obWL47Hk=
 github.com/ncruces/go-strftime v1.1.0/go.mod h1:yVaq7iwCN09vHRrKBrrflXT0M9tTMG2KmZ9Fj7xeG/g=
+github.com/nukindinc/kagent-remote-harness/runner v0.7.2 h1:3n7V7MJOF1cgihHZX/Zd4y7wY+wo3d8wYvDfKjE9YqQ=
+github.com/nukindinc/kagent-remote-harness/runner v0.7.2/go.mod h1:mCxtZwyHKu73pMiSiSG4tjRAPkwSk4W4wuZtScv0zp0=
 github.com/ollama/ollama v0.40.13 h1:bB+N1MLkzpq2n9Y2KsKQre9UXor+1ABQZ7nLMBTlZN8=
 github.com/ollama/ollama v0.40.13/go.mod h1:VB1qenaqFHAY/oJ9tMYSg9cJjehUpa9gL45FzN4/rsg=
 github.com/openai/openai-go/v3 v3.90.0 h1:OsAszzODKw2fz6jrasGCdUH8t3Zr8pUEnZAeW7QMKh4=

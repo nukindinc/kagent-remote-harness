@@ -1,7 +1,7 @@
 lockfile_version: '1'
 apm_version: 0.34.0
 dependencies:
-- repo_url: airohq/agent-skills
+- repo_url: nukindinc/agent-skills
   name: documentation-writer
   host: github.com
   resolved_commit: ac6aa16fda742bb93ca03fe706884de67846e9ce
@@ -23,8 +23,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - airohq/agent-skills/skills/documentation-writer
-  active_owner: airohq/agent-skills/skills/documentation-writer
+  - nukindinc/agent-skills/skills/documentation-writer
+  active_owner: nukindinc/agent-skills/skills/documentation-writer
   content_hash: null
 - kind: project-relative
   target: agent-skills
@@ -32,6 +32,6 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - airohq/agent-skills/skills/documentation-writer
-  active_owner: airohq/agent-skills/skills/documentation-writer
+  - nukindinc/agent-skills/skills/documentation-writer
+  active_owner: nukindinc/agent-skills/skills/documentation-writer
   content_hash: sha256:734152ca68ca1d1dc6f20f07efa8519c96b463464e4d2d6a94d4ae578fc83e1e

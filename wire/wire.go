@@ -1,7 +1,7 @@
 // Package wire preserves the original import path for the runner protocol.
 package wire
 
-import protocol "github.com/airohq/kagent-remote-harness/runner/wire"
+import protocol "github.com/nukindinc/kagent-remote-harness/runner/wire"
 
 const (
 	Version         = protocol.Version
