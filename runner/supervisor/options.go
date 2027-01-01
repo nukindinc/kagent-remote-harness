@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/airohq/kagent-remote-harness/runner"
+	"github.com/nukindinc/kagent-remote-harness/runner"
 )
 
 // WorkerOptions are shared by the host and the worker inside the image.

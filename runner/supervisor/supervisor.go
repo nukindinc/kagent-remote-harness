@@ -9,7 +9,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/airohq/kagent-remote-harness/runner"
+	"github.com/nukindinc/kagent-remote-harness/runner"
 )
 
 // Supervisor serves the authenticated runner protocol. It starts its backend

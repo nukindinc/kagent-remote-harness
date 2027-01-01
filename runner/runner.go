@@ -19,7 +19,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/airohq/kagent-remote-harness/runner/wire"
+	"github.com/nukindinc/kagent-remote-harness/runner/wire"
 )
 
 const (

@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/airohq/kagent-remote-harness/runner/wire"
+	"github.com/nukindinc/kagent-remote-harness/runner/wire"
 )
 
 const testToken = "0123456789abcdef0123456789abcdef"

@@ -1,4 +1,4 @@
-module github.com/airohq/kagent-remote-harness/runner
+module github.com/nukindinc/kagent-remote-harness/runner
 
 go 1.26.11
 

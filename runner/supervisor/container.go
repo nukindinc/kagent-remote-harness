@@ -20,8 +20,8 @@ import (
 	"github.com/moby/moby/api/types/mount"
 	"github.com/moby/moby/client"
 
-	"github.com/airohq/kagent-remote-harness/runner"
-	"github.com/airohq/kagent-remote-harness/runner/wire"
+	"github.com/nukindinc/kagent-remote-harness/runner"
+	"github.com/nukindinc/kagent-remote-harness/runner/wire"
 )
 
 type engine interface {
