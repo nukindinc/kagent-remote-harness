@@ -28,7 +28,7 @@ func TestCredentialSetupOwnership(t *testing.T) {
 			t.Setenv(tc.env, "test")
 		}
 		o := Options{WorkerOptions: WorkerOptions{Harness: tc.harness}, Backend: "container", Image: tc.image}
-		if err := o.PrepareCredentials(t.Context(), "airo", nil, io.Discard); err != nil || o.loginVolume != "" {
+		if err := o.PrepareCredentials(t.Context(), "nu", nil, io.Discard); err != nil || o.loginVolume != "" {
 			t.Fatalf("unexpected setup for %+v: %v", tc, err)
 		}
 	}
@@ -38,7 +38,7 @@ func TestCredentialSetupOwnership(t *testing.T) {
 // provider CLIs replaced by mock.
 func loginScript(t *testing.T, auth, script, mock string, env []string, args ...string) (int, string) {
 	t.Helper()
-	script = strings.NewReplacer("auth_dir=/work/auth", `auth_dir="$TEST_AUTH_DIR"`, "/run/airo-login", "$TEST_LOGIN_HOME").Replace(script)
+	script = strings.NewReplacer("auth_dir=/work/auth", `auth_dir="$TEST_AUTH_DIR"`, "/run/nu-login", "$TEST_LOGIN_HOME").Replace(script)
 	cmd := exec.Command("sh", append([]string{"-c", mock + script, "login"}, args...)...)
 	cmd.Env = append(os.Environ(), append(env, "HOME="+t.TempDir(), "TEST_AUTH_DIR="+auth, "TEST_LOGIN_HOME="+t.TempDir())...)
 	out, _ := cmd.CombinedOutput()
