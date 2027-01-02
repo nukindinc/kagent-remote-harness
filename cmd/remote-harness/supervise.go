@@ -55,7 +55,7 @@ func supervise(args []string, logger *slog.Logger) (err error) {
 	}
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
-	// When started by airo, the pipe also closes if the parent is killed.
+	// When started by the CLI, the pipe also closes if the parent is killed.
 	if os.Getenv("REMOTE_HARNESS_PARENT_PIPE") == "1" {
 		go func() { _, _ = io.Copy(io.Discard, os.Stdin); cancel() }()
 	}

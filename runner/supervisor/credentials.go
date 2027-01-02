@@ -89,14 +89,14 @@ const checkLoginScript = `set -eu
 umask 077
 harness=$1
 auth_dir=/work/auth
-mkdir -p "$HOME" /run/airo-login
+mkdir -p "$HOME" /run/nu-login
 case "$harness" in
   claude) file=.credentials.json ;;
   codex) file=auth.json ;;
   *) exit 1 ;;
 esac
 [ -s "$auth_dir/$file" ] || exit 42
-cp "$auth_dir/$file" "/run/airo-login/$file"
+cp "$auth_dir/$file" "/run/nu-login/$file"
 case "$harness" in
   claude)
     status=$(claude auth status 2>/dev/null) || exit 43
@@ -109,7 +109,7 @@ case "$harness" in
       const live = status.loggedIn && !(end <= soon) &&
         (oauth.refreshToken || (oauth.accessToken && oauth.expiresAt > soon));
       process.exit(live ? 0 : 1);
-    ' "/run/airo-login/$file" "$status" || exit 43 ;;
+    ' "/run/nu-login/$file" "$status" || exit 43 ;;
   codex) codex -c 'cli_auth_credentials_store="file"' login status >/dev/null 2>&1 || exit 43 ;;
 esac`
 
@@ -119,7 +119,7 @@ const signInScript = `set -eu
 umask 077
 harness=$1
 auth_dir=/work/auth
-mkdir -p "$HOME" "$auth_dir" /run/airo-login
+mkdir -p "$HOME" "$auth_dir" /run/nu-login
 exec 7>>"$auth_dir/setup.lock"
 flock -w 5 7 || { echo 'Another sign-in is in progress on this engine. Retry when it finishes.' >&2; exit 1; }
 case "$harness" in
@@ -131,7 +131,7 @@ case "$harness" in
   claude) claude auth login --claudeai ;;
   codex) codex -c 'cli_auth_credentials_store="file"' login --device-auth ;;
 esac
-test -s "/run/airo-login/$file"
+test -s "/run/nu-login/$file"
 if [ "$harness" = codex ]; then
   exec 9>>"$auth_dir/auth.lock"
   flock -w 10 9
@@ -140,7 +140,7 @@ if [ "$harness" = codex ]; then
 fi
 stage=$(mktemp "$auth_dir/.login.XXXXXX")
 trap 'rm -f "$stage"' EXIT
-cp "/run/airo-login/$file" "$stage"
+cp "/run/nu-login/$file" "$stage"
 mv -fT "$stage" "$auth_dir/$file"
 printf 'Saved %s login in container volume %s.\n' "$harness" "$2" >&2`
 
@@ -218,7 +218,7 @@ func loginRequest(image, volume, script, harness string, forwardInput bool) clie
 			Image: image, User: "10001:10001",
 			Entrypoint:   []string{"/bin/sh", "-ec"},
 			Cmd:          []string{script, "login", harness, volume},
-			Env:          []string{"CODEX_HOME=/run/airo-login", "HOME=/tmp/home", "CLAUDE_CONFIG_DIR=/run/airo-login"},
+			Env:          []string{"CODEX_HOME=/run/nu-login", "HOME=/tmp/home", "CLAUDE_CONFIG_DIR=/run/nu-login"},
 			AttachStdout: true, AttachStderr: true,
 			AttachStdin: forwardInput, OpenStdin: forwardInput, StdinOnce: forwardInput,
 		},
@@ -227,8 +227,8 @@ func loginRequest(image, volume, script, harness string, forwardInput bool) clie
 			ReadonlyRootfs: true, CapDrop: []string{"ALL"}, SecurityOpt: []string{"no-new-privileges"},
 			LogConfig: container.LogConfig{Type: "none"},
 			Tmpfs: map[string]string{
-				"/tmp":            "rw,nosuid,nodev,mode=1777",
-				"/run/airo-login": "rw,nosuid,nodev,uid=10001,gid=10001,mode=0700",
+				"/tmp":          "rw,nosuid,nodev,mode=1777",
+				"/run/nu-login": "rw,nosuid,nodev,uid=10001,gid=10001,mode=0700",
 			},
 			Mounts: []mount.Mount{{Type: mount.TypeVolume, Source: volume, Target: "/work"}},
 		},
